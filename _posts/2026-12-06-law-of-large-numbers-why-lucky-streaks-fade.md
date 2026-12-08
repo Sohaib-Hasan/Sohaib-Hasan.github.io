@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Why a Lucky Streak Fades: The Law of Large Numbers, Explained"
+thumbnail: /images/blog/Blog-dec6.jpg
 ---
 
 Imagine a student named Bilal tossing a coin ten times. Heads, heads, heads, heads, heads, heads, heads, tails, tails, heads. Eight heads out of ten. He holds up the coin and says, "This coin is rigged!"
