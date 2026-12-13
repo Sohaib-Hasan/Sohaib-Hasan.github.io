@@ -8,7 +8,7 @@ Imagine a student named Bilal tossing a coin ten times. Heads, heads, heads, hea
 
 Is he right? By the end of this post you will know why the answer is almost certainly no, why his lucky streak is already on its way out, and the one common mistake about luck that has cost real people real money.
 
-![Ten coins in a row showing seven heads, two tails and one more head, with a student saying that the coin is rigged](/images/lln-1-ten-tosses.png)
+![Ten coins in a row showing seven heads, two tails and one more head, with a student saying that the coin is rigged](/images/lln-1-ten-tosses.webp){: width="1440" height="810" loading="lazy" decoding="async"}
 *Bilal's ten tosses. Gold coins are heads, blue coins are tails.*
 
 A quick honesty note. Bilal is made up, and so is his coin. I asked a computer to toss a fair coin (one where heads and tails are equally likely) and I kept a run that happened to start with eight heads in ten tosses. That is a form of pretending called a simulation: a computer acting out a real experiment so we can watch it many times.
@@ -33,7 +33,7 @@ I let the computer keep tossing the same coin, 100,000 tosses in all. After ever
 
 The wild 80% melted into something very close to 50%, and nobody had to fix the coin. Here is the same story as a picture.
 
-![Chart of one coin tossed 100,000 times: a gold line starts at 80 percent and settles near 50 percent, inside a blue funnel that narrows as the number of tosses grows](/images/lln-2-funnel-of-luck.png)
+![Chart of one coin tossed 100,000 times: a gold line starts at 80 percent and settles near 50 percent, inside a blue funnel that narrows as the number of tosses grows](/images/lln-2-funnel-of-luck.webp){: width="1440" height="1008" loading="lazy" decoding="async"}
 *The gold line is the share of heads. The blue funnel is the normal range for a fair coin. It narrows as the tosses pile up.*
 
 This settling has a name: the **Law of Large Numbers**. In plain words, it says that when you repeat the same random thing many times, the average result settles close to the true long-run chance. "Random" means you cannot predict a single result, like one coin toss. "Large numbers" means many repeats. The "true long-run chance" is called the probability: for a fair coin, 50% for heads.
@@ -174,7 +174,7 @@ If you pressed "+10,000" a few times, you probably saw the line stop wobbling. T
 
 One coin could be a lucky fluke, so let me show you the same law with a crowd. Picture 300 friends. Each one tosses their own fair coin 10 times and writes down the share of heads. Then they all do it again with 100 tosses, then 1,000, then 10,000.
 
-![Four columns of dots showing the share of heads for 300 coins tossed 10, 100, 1,000 and 10,000 times: the dots spread out widely at 10 tosses and squeeze tightly around 50 percent at 10,000 tosses](/images/lln-3-crowd-of-coins.png)
+![Four columns of dots showing the share of heads for 300 coins tossed 10, 100, 1,000 and 10,000 times: the dots spread out widely at 10 tosses and squeeze tightly around 50 percent at 10,000 tosses](/images/lln-3-crowd-of-coins.webp){: width="1440" height="1008" loading="lazy" decoding="async"}
 *Each dot is one friend's result. The blue band marks anything within 5 points of 50%, that is, between 45% and 55%.*
 
 Count how many friends land inside the blue band.
@@ -194,7 +194,7 @@ It is a fallacy because a coin has no memory. Every toss starts fresh, 50% heads
 
 So the coin never paid anything back. The 3 extra heads from the opening are still there, on average, forever. They just stopped mattering. Think of one cup of muddy water poured into a swimming pool. The mud is still in the pool, but nobody can see it.
 
-![Chart of the same coin counted in heads instead of percent: the gap between heads and half the tosses is plus 3, plus 4, plus 25, minus 52 and plus 57 at 10, 100, 1,000, 10,000 and 100,000 tosses, wandering inside a widening blue trumpet](/images/lln-4-gap-in-heads.png)
+![Chart of the same coin counted in heads instead of percent: the gap between heads and half the tosses is plus 3, plus 4, plus 25, minus 52 and plus 57 at 10, 100, 1,000, 10,000 and 100,000 tosses, wandering inside a widening blue trumpet](/images/lln-4-gap-in-heads.webp){: width="1440" height="1008" loading="lazy" decoding="async"}
 *Counted in heads, the gap never closed. It wandered. As a share of all the tosses, it shrank to almost nothing.*
 
 This picture holds the most surprising part of the story. Counted in heads, the gap between "heads" and "half the tosses" did not shrink. For my computer's coin it went +3, +4, +25, then −52, then +57. After 100,000 tosses the coin was 57 heads above a perfectly even split. Yet 57 out of 100,000 is only 0.057 points. The gap did not vanish. It drowned.
@@ -220,7 +220,7 @@ This part is optional. If you are happy with "more tosses, quieter luck," you ca
 
 The stall sells 100 × 2 = 200 cups in total. Each big spender uses at least 20 of them. So 10 big spenders would use up all 200 cups, and an 11th would need cups that do not exist. At most 10 of the 100 customers, or 10%, can be big spenders. This simple idea is named after the Russian mathematician Andrey Markov. It works for anything that can never be negative, and it says: the chance of a big value is at most the average divided by that big value. Here, 2 ÷ 20 = 10%.
 
-![Ten gold blocks of 20 cups each make up all 200 cups, with a dashed eleventh block that cannot exist, showing that at most 10 of 100 customers can drink 20 or more cups](/images/lln-5-markov-blocks.png)
+![Ten gold blocks of 20 cups each make up all 200 cups, with a dashed eleventh block that cannot exist, showing that at most 10 of 100 customers can drink 20 or more cups](/images/lln-5-markov-blocks.webp){: width="1440" height="810" loading="lazy" decoding="async"}
 *Markov's rule in one picture: 200 cups can only be split into ten blocks of 20.*
 
 **Chebyshev's rule.** Markov's teacher, Pafnuty Chebyshev, took the idea one step further. His rule asks how far a result can stray from the average, and it uses a number called the **variance**, which measures how spread out the results are. For one coin toss, counting heads as 1 and tails as 0, the variance is 0.25. Add one more word: the tosses must be **independent**, which means one toss does not change the next.
@@ -231,7 +231,7 @@ With those two facts, Chebyshev's rule gives a promise for n tosses of a fair co
 
 At 1,000 tosses, that promise is 100 ÷ 1,000 = 10%. At 10,000 tosses, it is 1%. And notice what happens as n grows: the promise sinks toward zero. Pick any size of miss you like, even a tiny one, and enough tosses will push the chance below any number you name. That is the Law of Large Numbers, proved.
 
-![Horizontal bars comparing Chebyshev's promise with the exact chance for 100, 1,000 and 10,000 tosses: the promise is 100 percent, 10 percent and 1 percent, while the exact chance is 36.8 percent, 0.17 percent and practically zero](/images/lln-6-promise-vs-truth.png)
+![Horizontal bars comparing Chebyshev's promise with the exact chance for 100, 1,000 and 10,000 tosses: the promise is 100 percent, 10 percent and 1 percent, while the exact chance is 36.8 percent, 0.17 percent and practically zero](/images/lln-6-promise-vs-truth.webp){: width="1440" height="1008" loading="lazy" decoding="async"}
 *Chebyshev's rule is cautious. The real coin does much better than the promise.*
 
 Chebyshev's rule is deliberately careful, because it must work for every kind of random thing, not only coins. At 100 tosses it promises "at most 100%," which says nothing at all. At 1,000 tosses it promises at most 10%, while the exact chance for a fair coin is about 0.17%, or 1 in 580. The promise is safe, never wrong, and the truth sits comfortably underneath it.

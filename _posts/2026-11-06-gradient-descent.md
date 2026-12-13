@@ -2,13 +2,14 @@
 layout: post
 title: "The Blindfolded Hike That Explains How Machines Learn"
 thumbnail: /images/blog/Blog-nov6.jpg
+math: true
 ---
 
 Picture this: someone blindfolds you halfway up a hillside and asks you to find the lowest point. You cannot see a thing. All you can do is feel which way the ground tilts under your shoes, take one step, and feel again.
 
 That exact walk is what every machine learning model performs, over and over, while it is being trained. Its hillside is just built out of numbers instead of rocks and grass. By the end of this post you will know how that walk works, why the size of each step can make or break it, and why mathematicians can actually prove, not just hope, that the walk ends at the bottom.
 
-![A blindfolded figure using a walking stick descends a dark hillside at night, following a trail of footprints toward a glowing marker at the valley floor](/images/gradient-descent-1-scene.png)
+![A blindfolded figure using a walking stick descends a dark hillside at night, following a trail of footprints toward a glowing marker at the valley floor](/images/gradient-descent-1-scene.webp){: width="1440" height="900" loading="lazy" decoding="async"}
 *The same blind walk every learning model performs, just with numbers instead of rocks and grass.*
 
 ## What does it mean for a machine to "get it wrong"?
@@ -33,7 +34,7 @@ Now suppose you take giant, confident strides instead. You might stride right pa
 
 Mathematicians call the size of each step the learning rate. Picking it well is one of the most important decisions in training any model.
 
-![Line chart comparing three learning rates in gradient descent: a small step size crawling slowly toward zero, a well chosen step size settling quickly, and a large step size bouncing to larger and larger values with each step](/images/gradient-descent-2-step-size.png)
+![Line chart comparing three learning rates in gradient descent: a small step size crawling slowly toward zero, a well chosen step size settling quickly, and a large step size bouncing to larger and larger values with each step](/images/gradient-descent-2-step-size.webp){: width="1440" height="893" loading="lazy" decoding="async"}
 *The exact same hill, three different step sizes, three very different endings.*
 
 I generated the chart above from a real, computed example, starting five units from the bottom in each case. With a step size of 0.05, the walker is still almost two units away after ten whole steps: safe, but painfully slow. With a step size of 0.30, it settles close to the bottom in about five steps. With a step size of 1.05, it does not settle at all. It swings from one side of the valley to the other, and each swing is bigger than the last.
@@ -148,7 +149,7 @@ I teach advanced mathematics and statistics, and gradient descent is one of thos
 
 So I animated it. Using Manim, the same animation engine behind 3Blue1Brown's videos, I built a full visual proof of exactly how fast gradient descent is guaranteed to converge, worked through on a real example from start to finish.
 
-![PLACEHOLDER: a frame from the Manim animation showing the walker descending the valley, captured by Sohaib from his own render](/images/gradient-descent-3-proof.png)
+![PLACEHOLDER: a frame from the Manim animation showing the walker descending the valley, captured by Sohaib from his own render](/images/gradient-descent-3-proof.webp){: width="1366" height="768" loading="lazy" decoding="async"}
 *A frame from the full animated proof below.*
 
 Watch the full explanation: Gradient Descent Convergence Explained, Why Does It Actually Converge?
@@ -171,7 +172,7 @@ Here is the part that turns this from an observation into a guarantee. Because t
 
 $$ \text{mistake after } k \text{ steps} \;\le\; \frac{8}{k} $$
 
-![Chart showing the guaranteed error bound of eight divided by k as a smooth gold curve, with the four actual error values from the worked example, 2.5, 1.5, 0.5 and 0, plotted as dots safely underneath it at each step](/images/gradient-descent-4-guarantee.png)
+![Chart showing the guaranteed error bound of eight divided by k as a smooth gold curve, with the four actual error values from the worked example, 2.5, 1.5, 0.5 and 0, plotted as dots safely underneath it at each step](/images/gradient-descent-4-guarantee.webp){: width="1440" height="893" loading="lazy" decoding="async"}
 *The guarantee holds exactly as promised, in every single step of the real example above.*
 
 Notice the shape of that ceiling. It decays like "one over k," which has a plain-language meaning worth sitting with: to make your mistake ten times smaller, you generally need about ten times more steps. Early steps buy you a lot of improvement cheaply. Later steps buy you less and less for the same effort, the same way the first few hours of practicing a new skill improve you faster than the hundredth hour does.

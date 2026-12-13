@@ -69,7 +69,7 @@ After each week, I do something extra. I write a detailed solutions PDF, and I b
 The reaction was the best surprise of the whole experience. Prof. Chris Piech replied to my post, calling a Manim video for Week 2 a real gift to students and to every section leader in the course, and a fellow section leader added kind words as well.
 
 <!-- ADD YOUR SCREENSHOT: save the image as /images/chris-piech-comment.png in your site folder (crop to the post and comments, blur anyone else's name or photo if you prefer). The line below will then display it. -->
-![Prof. Chris Piech's reply to my Manim animation for Week 2 of Probability for AI](/images/chris-piech-comment.png)
+![Prof. Chris Piech's reply to my Manim animation for Week 2 of Probability for AI](/images/chris-piech-comment.webp){: width="1366" height="768" loading="lazy" decoding="async"}
 
 I mention this less to celebrate than to make a point about how hard ideas actually get learned. A formula on a slide asks you to trust it. An animation lets you watch the reason. When a binomial distribution widens and narrows as you change the number of trials, it stops being a symbol and becomes something you have seen. That has been true in my own classroom as well, and it is why I animate everything I can.
 
