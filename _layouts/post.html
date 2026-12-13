@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0f1b17">
 <link rel="preload" href="/font-lm-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font-inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=8">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {%- comment -%} Share image: this post's own 1200x630 card (images/og/<thumbnail name>) if it exists, else its square thumbnail, else the site card. {%- endcomment -%}
 {%- assign og_img = site.url | append: '/images/og-image.jpg?v=3' -%}
@@ -61,7 +61,12 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ og_desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.date | date_to_xmlschema }}","image":{{ og_img | jsonify }},"mainEntityOfPage":{"@type":"WebPage","@id":"{{ site.url }}{{ page.url }}"},"author":{"@type":"Person","name":"Sohaib Hasan","url":"{{ site.url }}/","sameAs":["https://www.linkedin.com/in/sohaibhassan05/","https://www.youtube.com/@PlotLabAlgorithms","https://www.instagram.com/plotlab01/","https://web.facebook.com/plotlab1/reels/"]},"publisher":{"@type":"Person","name":"Sohaib Hasan","url":"{{ site.url }}/"}}
 </script>
+{%- comment -%} KaTeX (about 75 KB) is loaded only on posts that use maths: a post with `math: true` in its front matter, or one whose body already contains rendered display or inline maths. {%- endcomment -%}
+{%- assign needs_math = false -%}
+{%- if page.math or content contains 'kdmath' or content contains 'math/tex' or content contains '\(' or content contains '\[' -%}{%- assign needs_math = true -%}{%- endif -%}
+{%- if needs_math %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css" integrity="sha384-vlBdW0r3AcZO/HboRPznQNowvexd3fY8qHOWkBi5q7KGgqJ+F48+DceybYmrVbmB" crossorigin="anonymous">
+{%- endif %}
 </head>
 <body>
 <i class="vt-ring" aria-hidden="true"></i>
@@ -91,7 +96,7 @@
 
 <header class="page-header post-header">
   <a class="back-link" href="/blog/">← Back to Blog</a>
-  <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</div>
+  <div class="post-meta" id="postMeta">{{ page.date | date: "%B %-d, %Y" }}{% if page.reading_time %} · {{ page.reading_time }} min read{% endif %}</div>
   <h1>{{ page.title }}</h1>
 </header>
 
@@ -99,6 +104,17 @@
   <div class="post-content">
     {{ content }}
   </div>
+
+  {%- if page.previous or page.next %}
+  <nav class="post-nav" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="post-nav-link prev" rel="prev" href="{{ page.previous.url }}"><span>← Older post</span><b>{{ page.previous.title }}</b></a>
+    {%- endif %}
+    {%- if page.next %}
+    <a class="post-nav-link next" rel="next" href="{{ page.next.url }}"><span>Newer post →</span><b>{{ page.next.title }}</b></a>
+    {%- endif %}
+  </nav>
+  {%- endif %}
 
   <div class="post-subscribe">
     <div class="post-subscribe-label">Enjoyed the read?</div>
@@ -154,9 +170,11 @@
   <div class="foot-base">© <span id="year"></span> Sohaib Hasan · Chakwal, Pakistan</div>
 </footer>
 
-<script src="/script.js?v=5"></script>
+<script src="/script.js?v=8"></script>
+{%- if needs_math %}
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.js" integrity="sha384-AtrdNsnxl/75rvBneBVH7DtOvCxSVahR2zWqle1coBKd8DEmLoviqNeJSx64gNAs" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('.post-content'), {delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$$',right:'$$',display:true}]});"></script>
+{%- endif %}
 
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40ee39fd48a64e00adc7efb9687f85f1"}'></script>
