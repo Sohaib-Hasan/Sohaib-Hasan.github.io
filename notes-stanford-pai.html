@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#0f1b17">
 <link rel="preload" href="/font-lm-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/font-inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=8">
 <link rel="canonical" href="https://sohaib-hasan.github.io/notes-stanford-pai.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Stanford Probability for AI: Weekly Notes &amp; Videos · Sohaib Hasan">
@@ -104,13 +104,14 @@
     2. Paste the YouTube link (or just the 11-character video ID) of that week's animation into data-video="".
        Leave it empty and the button shows "Video coming soon" by itself.
     3. For a NEW week: copy one whole <article class="week-card"> ... </article> block, paste it at the bottom of the list,
-       and change the week number, the title, the description, the two file names, and the data-video value.
+       and change the week number (also in id="week-N"), the title, the description, the two file names, and the data-video value.
+       The course map above the list is built from these cards automatically, so a new week shows up there by itself.
     4. Also add a card for the new PDF on notes-stanford-pai-pdfs.html, so the PDFs folder stays complete.
   -->
 
   <div class="week-list">
 
-    <article class="week-card">
+    <article class="week-card" id="week-1">
       <span class="card-tag">WEEK 1</span>
       <h3>Same Prompt, Twice</h3>
       <p>Why asking an AI the same question twice can give two different answers. Worked solutions on a toy language model: the NOT, OR and AND rules, how many calls it takes before a rare output shows up, and the temperature dial.</p>
@@ -122,7 +123,7 @@
       <div class="video-embed" hidden></div>
     </article>
 
-    <article class="week-card">
+    <article class="week-card" id="week-2">
       <span class="card-tag">WEEK 2</span>
       <h3>The Palpatine Poll</h3>
       <p>How do you measure something people will not say out loud? The list experiment, built on Bernoulli and binomial random variables, and what an accuracy number really means on a finite test set.</p>
@@ -134,7 +135,7 @@
       <div class="video-embed" hidden></div>
     </article>
 
-    <article class="week-card">
+    <article class="week-card" id="week-3">
       <span class="card-tag">WEEK 3</span>
       <h3>Where Am I?</h3>
       <p>Maximum likelihood, made concrete: score a guess, find the slope, and climb. Worked examples on log-likelihood, gradient ascent, and estimating a phone&#8217;s location from Wi-Fi signals.</p>
@@ -146,7 +147,7 @@
       <div class="video-embed" hidden></div>
     </article>
 
-    <article class="week-card">
+    <article class="week-card" id="week-4">
       <span class="card-tag">WEEK 4</span>
       <h3>Teach Ollie</h3>
       <p>Logistic regression, end to end: features in, a probability out. Ollie the bear builds a classifier for sneaker photos, cat doodles or lost dogs, trains it by climbing, tries a feature of its own, and opens the test set once, at the end.</p>
@@ -158,7 +159,7 @@
       <div class="video-embed" hidden></div>
     </article>
 
-    <article class="week-card">
+    <article class="week-card" id="week-5">
       <span class="card-tag">WEEK 5</span>
       <h3>The Mystery 8</h3>
       <p>How a neural network reads a picture, and how a handful of well-placed dots can fool it. From pixels, neurons and layers to three ways of finding the pixels that make a network stop saying 8: try every pixel, read the weights, and follow the slope.</p>
@@ -170,7 +171,7 @@
       <div class="video-embed" hidden></div>
     </article>
 
-    <article class="week-card">
+    <article class="week-card" id="week-6">
       <span class="card-tag">WEEK 6</span>
       <h3>The Oversight Committee</h3>
       <p>Is a driverless car safer than people, or just lucky? We count Waymo's crashes with a Poisson model, hunt for its weak spots (does it see children, can a sticker fool it, does it know when it is unsure), and design a test of our own.</p>
@@ -213,7 +214,7 @@
   <div class="foot-base">© <span id="year"></span> Sohaib Hasan · Chakwal, Pakistan</div>
 </footer>
 
-<script src="/script.js?v=5"></script>
+<script src="/script.js?v=8"></script>
 
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40ee39fd48a64e00adc7efb9687f85f1"}'></script>

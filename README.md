@@ -67,7 +67,8 @@ Only the **blog** (`blog.html`, `_posts/`, `_layouts/post.html`) goes through Je
 │
 ├── blog.html                  Blog index (Jekyll — lists posts from _posts)
 ├── _config.yml                 Jekyll config (also switches on jekyll-feed, which publishes /feed.xml)
-├── _layouts/post.html          Single blog-post template (includes KaTeX for math)
+├── _layouts/post.html          Single blog-post template (loads KaTeX only on posts that use maths; adds Older/Newer post links)
+├── 404.html                    "Page not found" page (a function with a hole in it); GitHub Pages shows it for any missing address
 ├── _posts/                     One Markdown file per post (see workflow below)
 │
 ├── cv/Sohaib-Hasan-CV.pdf
@@ -125,6 +126,8 @@ Fonts: `--f-display` (Latin Modern Roman, headings), `--f-caps` (Latin Modern Ca
 
 Reusable pieces: `.block` + `.block-head` / `.block-title` (a page section), `.card` / `.card-grid`, `.folder-card`, `.post-row`, `.btn.primary` (gold CTA), `.page-header` (title block of every sub-page), `.page-art` (the animated math drawing inside a sub-page header: pure inline SVG + CSS, with a small caption and a glowing tracer dot; beside the title on screens 1100 px and wider, below the intro text on tablets and phones), `.site-footer`.
 
+Added in Dec 2026: `.hero-links` (CV · Research · Email line under the home buttons), `.rail .readmore` ("Proof →" links under the four home numbers), `.plot-split` + `.reel-row.home-reel` (one poster-first reel beside the PlotLab text on the home page; `script.js` plays it like the reel wall), `.about-split` / `.about-side` / `.abstract` (portrait and Abstract box beside the About bio), `.post-nav` (Older / Newer post links), `.course-map` (built by `script.js` from the `.week-card` blocks on the Stanford notes page, so a new week appears on it by itself; give each new card `id="week-N"`), `button.proj-link` + `.cite-dialog` (the "Cite" button that `script.js` adds beside every notes PDF; it opens a BibTeX entry), and an `@media print` block (black on white, no site chrome). The reading-progress bar at the top of every page has a small gold tracer dot on its tip (browsers with scroll-driven animation only).
+
 **Page transitions:** a "circle reveal". When you click a link to another page on the site, the new page opens inside a circle that grows from the exact spot you clicked, with a thin gold edge and a soft glow, while the old page sinks back and fades. The logo and menu button stay in place, then the new page's text rises in. It uses the browser's built-in cross-page View Transitions (Chrome, Edge, Safari), so it is smooth and costs almost nothing: `@view-transition` and the `vt-*` rules in `style.css`, a one-line script in the `<head>` of every page that passes the click point to the CSS (`--vx`, `--vy`, `--vr`), and a hidden `<i class="vt-ring">` element after `<body>` that draws the gold edge. Browsers without it (Firefox) get a short fade instead (`script.js`). It is skipped for `prefers-reduced-motion` users, PDFs, downloads, links that open a new tab and Ctrl/Cmd-clicks; the back and forward buttons use a quick cross-fade. To make it slower or faster change `--vt-time` (default `.9s`) in `style.css`. Pages are also prefetched when you hover a link, so they open instantly.
 
 **Type scale:** headings were tuned to stay calm. The home name is `clamp(3rem, 6.1vw, 5.3rem)` and stays on one line on every phone; sub-page titles are `clamp(2.2rem, 4.9vw, 3.7rem)`. Change these two lines in `style.css` (`.hero h1`, `.page-header h1`) if you want them bigger or smaller.
@@ -167,7 +170,8 @@ Use a square image, resized to about **480 x 480 px and saved as a JPEG under ~1
 Then write normal Markdown below it. A few things specific to this site's setup:
 
 - Code blocks use **three tildes** (`~~~`), not backticks — that's what kramdown (this site's Markdown engine) is configured to expect.
-- Math works via KaTeX, already wired into `_layouts/post.html`: use `\[ ... \]` for display math and `\( ... \)` for inline math (not `$$...$$` — the auto-render delimiters are configured specifically for the bracket forms).
+- Math works via KaTeX, already wired into `_layouts/post.html`: use `\[ ... \]` or `$$ ... $$` for display math and `\( ... \)` for inline math. KaTeX (about 75 KB) is loaded only on posts that need it: add one line, `math: true`, to the post's front matter when the post contains maths (the layout also switches it on by itself when it finds rendered maths, but the explicit line is the safe way). Posts without maths load none of it.
+- Images in a post: upload a WebP (or JPEG), and write them with their size and lazy loading so the page does not jump while they load: `![alt text](/images/name.webp){: width="1440" height="900" loading="lazy" decoding="async"}`. Interactive widgets (see the Gradient descent, Law of Large Numbers and Central Limit Theorem posts) are one `<style>`, one `<div>` and one `<script>` block pasted straight into the post, with no blank line inside the block.
 - The post's URL is auto-generated from the filename per `permalink: /blog/:title/` in `_config.yml`.
 
 Once the file is pushed to `main`, it appears on `blog.html` automatically at the next successful Pages build.
@@ -197,15 +201,18 @@ Upload the PDF in the same commit as the page: the link checker runs on every pu
 | Blog post thumbnails (square) | `images/blog/` | the name written in that post's `thumbnail:` line, see the table below |
 | Other course notes (PDF) | `notes/` | any name, then add a card on the matching folder page |
 
-Blog thumbnail names (already written into each post's front matter, `.png` or `.jpg` both work):
+Blog thumbnail names (already written into each post's front matter; the name is always `Blog-<month><day>.jpg`, and the file must be a real JPEG, not a PNG renamed to `.jpg`):
 
 | Post | File name |
 |---|---|
-| Inside the AIMO3 pipeline (Aug 7) | `aimo3-pipeline` |
-| Classroom AI assistant (Aug 19) | `classroom-ai-assistant` |
-| 40,000 Facebook followers (Sep 1) | `facebook-40k-followers` |
-| Prediction apps / linear regression (Oct 18) | `linear-regression-apps` |
-| Stanford Probability for AI (Oct 24) | `stanford-probability-for-ai` |
+| Inside the AIMO3 pipeline (Aug 7) | `Blog-aug7.jpg` |
+| Classroom AI assistant (Aug 19) | `Blog-aug19.jpg` |
+| 40,000 Facebook followers (Sep 1) | `Blog-sep1.jpg` |
+| Prediction apps / linear regression (Oct 18) | `Blog-oct18.jpg` |
+| Stanford Probability for AI (Oct 24) | `Blog-oct24.jpg` |
+| Gradient descent (Nov 6) | `Blog-nov6.jpg` |
+| Law of Large Numbers (Dec 6) | `Blog-dec6.jpg` |
+| Central Limit Theorem (Dec 10) | `Blog-dec10.jpg` |
 
 Until a file is uploaded, that post simply shows the site icon.
 
@@ -271,6 +278,7 @@ Replace `/cv/Sohaib-Hasan-CV.pdf` with the new file, same filename — every lin
 | Service | What it does | Where it lives |
 |---|---|---|
 | **Cloudflare Web Analytics** | Privacy-friendly visitor analytics (no cookies of its own) | One `<script>` beacon tag before `</body>` on every page |
+| **Google tag (gtag.js)** | Google Analytics measurement ID `G-QJ9JGJTL16` | Present on most pages and every blog post (`_layouts/post.html`); the home page, About, Blog index and Contact do not carry it yet. `404.html` carries none on purpose |
 | **Google Search Console** | Search visibility, indexing, sitemap submission | `googled83bbc5219d8eb40.html` (ownership proof) + `sitemap.xml` |
 | **Kit (ConvertKit) newsletter** | Email list signup, independent of social media reach | Embedded form at the bottom of each blog post (`_layouts/post.html`). Removed from the home page in Oct 2026 |
 
@@ -308,7 +316,7 @@ Where to look if this happens again:
 3. The GitHub-linked email inbox (check spam) — GitHub emails a "Page build failure" notice automatically when a build fails.
 4. If nothing points to an error, a trivial re-commit (even a one-character edit) usually forces a fresh rebuild attempt.
 
-**I changed `style.css` or `script.js` but the live site still looks old:** the pages load them as `/style.css?v=5`, `/script.js?v=5` and `/hero.js?v=5`. Browsers cache those files for a while. After a CSS or JS change, bump the number (`?v=6`, `?v=7`, ...) in every HTML file, including `_layouts/post.html`. (`work-with-me.html` already loads `?v=6` because it needed the new form styles at once; the other pages load `?v=5`, which is the same file and refreshes by itself within about ten minutes.) A hard refresh on your own device (Ctrl+Shift+R) also works.
+**I changed `style.css` or `script.js` but the live site still looks old:** the pages load them as `/style.css?v=8`, `/script.js?v=8` and `/hero.js?v=5`. Browsers cache those files for a while. After a CSS or JS change, bump the number (`?v=9`, `?v=10`, ...) in every HTML file, including `_layouts/post.html` and `404.html`. (All pages were brought to `?v=8` together in Dec 2026, so they stay in step.) A hard refresh on your own device (Ctrl+Shift+R) also works.
 
 **Text suddenly shows in Georgia or a system font:** the five `font-*.woff2` files (roman, italic, caps, inter and the tiny `font-lm-math.woff2` used for Greek letters, ∫ and ∩ inside the drawings) must sit in the repo root next to `index.html`. If one is missing, the browser falls back to a similar-sized system font.
 
@@ -344,6 +352,8 @@ Rough build order, for reference:
 7. **Redesign (Oct 2026)** — new design system (Latin Modern + Inter, self-hosted), animated Fourier hero, new home layout, per-page math drawings, new footer, accessibility pass (skip link, landmarks, heading order). The old scroll-in animation was removed.
 8. **Polish pass (Nov 2026)** — calmer type scale, one-line home name on phones, circle-reveal page transitions, arch-framed portrait, richer captioned drawings with tracers on every page and every screen size.
 9. **Conversion and discoverability (Nov 2026)** — Work With Me gets a "How it works" section and a project brief form; per-post link-preview cards, `BlogPosting` structured data, `/feed.xml` and an automatic sitemap; an interactive step-size slider in the gradient-descent post; the reel wall component (poster-first, loads video only on demand).
+
+10. **Audit pass (Dec 2026)** — KaTeX loaded only where a post needs it; blog images as WebP with sizes; real thumbnail and link-preview cards for the Dec 6 and Dec 10 posts; Egypt and Hong Kong added to the section's country list; "Proof" links, CV line and one reel on the home page; portrait and Abstract on About; 404 page; Stanford course map; BibTeX "Cite" buttons; Older/Newer post links; 44 px touch targets on phones; print styles; a Galton-board widget in the Central Limit Theorem post.
 
 ---
 

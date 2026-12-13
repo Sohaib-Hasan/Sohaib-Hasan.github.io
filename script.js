@@ -351,3 +351,83 @@
   }
   document.addEventListener('visibilitychange', function(){ if (document.hidden) reels.forEach(stop); });
 })();
+
+// Posts: reading time, worked out from the paragraphs themselves (widgets and code are not counted).
+(function(){
+  var meta = document.getElementById('postMeta'), body = document.querySelector('.post-content');
+  if (!meta || !body || /min read/.test(meta.textContent)) return;
+  var words = 0;
+  [].forEach.call(body.querySelectorAll('p, li, h2, h3'), function(el){
+    if (el.closest('.gb, .tl, .gd, pre')) return;
+    words += (el.textContent.match(/\S+/g) || []).length;
+  });
+  if (words > 150) meta.appendChild(document.createTextNode(' · ' + Math.max(1, Math.round(words / 220)) + ' min read'));
+})();
+
+// Stanford notes: a course map built from the week cards, so a new week appears on it by itself.
+(function(){
+  var list = document.querySelector('.week-list');
+  if (!list) return;
+  var cards = [].slice.call(list.querySelectorAll('.week-card'));
+  if (cards.length < 2) return;
+  var nav = document.createElement('nav'), ol = document.createElement('ol');
+  nav.className = 'course-map'; nav.setAttribute('aria-label', 'Jump to a week');
+  cards.forEach(function(c, i){
+    var tag = c.querySelector('.card-tag'), h = c.querySelector('h3'), num = ((tag && tag.textContent.match(/\d+/)) || [i + 1])[0];
+    if (!c.id) c.id = 'week-' + num;
+    var li = document.createElement('li'), a = document.createElement('a'), n = document.createElement('i'), t = document.createElement('span');
+    n.textContent = num; t.textContent = h ? h.textContent : 'Week ' + num;
+    a.href = '#' + c.id; a.appendChild(n); a.appendChild(t); li.appendChild(a);
+    li.style.setProperty('--i', i);
+    if (i === cards.length - 1) li.className = 'latest';
+    ol.appendChild(li);
+  });
+  nav.appendChild(ol);
+  list.parentNode.insertBefore(nav, list);
+})();
+
+// Notes: a "Cite" button beside every notes PDF opens a BibTeX entry (author, title, link; a year only for the Stanford weeks).
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.card a[download][href^="notes/"], .week-card a[download][href^="notes/"]'));
+  if (!links.length || !window.HTMLDialogElement) return;
+  var dlg, code, copy;
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function bib(a){
+    var card = a.closest('.card, .week-card'), h = card.querySelector('h3'), name = h ? h.textContent.trim() : 'Notes';
+    var raw = a.getAttribute('href'), wk = decodeURI(raw).match(/stanford-pai\/week-(\d+)/), d = new Date();
+    var title = name, key = 'hasan' + name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24), year = '', kind = 'Course notes';
+    if (wk) { title = 'Probability for AI, Week ' + wk[1] + ': ' + name; key = 'hasan2026week' + wk[1]; year = '  year = {2026},\n'; kind = 'Section notes'; }
+    return '@misc{' + key + ',\n  author = {Hasan, Sohaib},\n  title = {{' + title + '}},\n' + year +
+      '  howpublished = {\\url{' + new URL(raw, location.href).href + '}},\n' +
+      '  note = {' + kind + '. Accessed ' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '}\n}';
+  }
+  function build(){
+    dlg = document.createElement('dialog'); dlg.className = 'cite-dialog'; dlg.setAttribute('aria-labelledby', 'citeTitle');
+    dlg.innerHTML = '<form method="dialog"><h2 id="citeTitle">Cite these notes</h2><p>BibTeX entry. Paste it into your .bib file.</p>' +
+      '<pre><code id="citeCode" tabindex="0"></code></pre><div class="cite-actions"><button type="button" class="btn primary small" id="citeCopy" autofocus>Copy BibTeX</button>' +
+      '<button class="btn outline small" value="close">Close</button></div></form>';
+    document.body.appendChild(dlg);
+    code = dlg.querySelector('#citeCode'); copy = dlg.querySelector('#citeCopy');
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
+    copy.addEventListener('click', function(){
+      var pick = function(){ var r = document.createRange(), s = getSelection(); r.selectNodeContents(code); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Now press Ctrl+C'; };
+      var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy BibTeX'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code.textContent).then(done, pick); else pick();
+    });
+  }
+  links.forEach(function(a){
+    var b = document.createElement('button'), card = a.closest('.card, .week-card'), h = card.querySelector('h3');
+    b.type = 'button'; b.textContent = 'Cite'; b.setAttribute('aria-haspopup', 'dialog');
+    b.setAttribute('aria-label', 'Cite ' + (h ? h.textContent.trim() : 'these notes'));
+    b.addEventListener('click', function(){ if (!dlg) build(); code.textContent = bib(a); copy.textContent = 'Copy BibTeX'; dlg.showModal(); });
+    var bar = a.closest('.week-actions');
+    if (bar) { b.className = 'btn outline small cite-btn'; bar.appendChild(b); }
+    else { b.className = 'proj-link cite-btn'; a.parentNode.insertBefore(b, a.nextSibling); a.parentNode.insertBefore(document.createTextNode(' · '), b); }
+  });
+})();
+
+// For anyone who opens the console.
+try {
+  console.log('%ce^(iπ) + 1 = 0', 'font:400 24px Georgia,serif;color:#ecb44e');
+  console.log('Hand-written HTML, CSS and JavaScript. No framework.\nIf you want something like this built: https://sohaib-hasan.github.io/work-with-me.html');
+} catch (e) {}
